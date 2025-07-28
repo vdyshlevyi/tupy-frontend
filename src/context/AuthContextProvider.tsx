@@ -1,50 +1,52 @@
-import {AuthContext} from "./AuthContext.tsx"
-import {useState, useEffect} from 'react'
-import type {IUser} from '../types/auth'
+import { AuthContext } from "./AuthContext.tsx"
+import { useState, useEffect } from "react"
+import type { IUser } from "../types/auth"
 import * as React from "react"
-import {apiClient} from "../api/apiClient.ts";
-import {URLS} from "../api/urls.ts";
-import type {ILoginResponse} from "../types/responses.ts";
-
+import { apiClient } from "../api/apiClient.ts"
+import { URLS } from "../api/urls.ts"
+import type { ILoginResponse } from "../types/responses.ts"
 
 export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
-  const [user, setUser] = useState<IUser | null>(null);
+  const [user, setUser] = useState<IUser | null>(null)
 
   useEffect(() => {
-    const savedUser = localStorage.getItem("user");
+    const savedUser = localStorage.getItem("user")
     if (savedUser && savedUser !== "undefined") setUser(JSON.parse(savedUser))
-  }, []);
+  }, [])
 
   const login = async (email: string, password: string) => {
     try {
-      const responseJson = await apiClient.post<ILoginResponse>(URLS.auth.login, {email, password})
+      const responseJson = await apiClient.post<ILoginResponse>(
+        URLS.auth.login,
+        { email, password },
+      )
 
       const newUser: IUser = {
         id: responseJson.id,
         first_name: responseJson.first_name || null,
         last_name: responseJson.last_name || null,
         email: responseJson.email,
-      };
+      }
       // Update user in state and localStorage
-      setUser(newUser);
-      localStorage.setItem("user", JSON.stringify(newUser));
-      localStorage.setItem("access_token", responseJson.access_token);
+      setUser(newUser)
+      localStorage.setItem("user", JSON.stringify(newUser))
+      localStorage.setItem("access_token", responseJson.access_token)
     } catch (err) {
       // TODO(Valerii Dyshlevyi): Show some error message to user
-      console.error("Login failed:", err);
-      throw err;
+      console.error("Login failed:", err)
+      throw err
     }
-  };
+  }
 
   const logout = () => {
-    setUser(null);
-    localStorage.removeItem("user");
-    localStorage.removeItem("access_token");
-  };
+    setUser(null)
+    localStorage.removeItem("user")
+    localStorage.removeItem("access_token")
+  }
 
   return (
     <AuthContext.Provider value={{ user, setUser, login, logout }}>
       {children}
     </AuthContext.Provider>
-  );
-};
+  )
+}

@@ -1,14 +1,14 @@
-import InputIcon from "../../components/InputIcon/InputIcon.tsx";
-import './Login.css'
-import { useForm } from "react-hook-form";
-import {useAuth} from "../../hooks/useAuth.ts";
+import InputIcon from "../../components/InputIcon/InputIcon.tsx"
+import "./Login.css"
+import { useForm } from "react-hook-form"
+import { useAuth } from "../../hooks/useAuth.ts"
 
 export default function LoginPage() {
   const { register, handleSubmit } = useForm()
   const auth = useAuth()
 
   if (auth.user) {
-    window.location.href = '/'  // If user is already logged in, redirect to home page
+    window.location.href = "/" // If user is already logged in, redirect to home page
   }
 
   const onSubmit = (data) => {
@@ -21,7 +21,7 @@ export default function LoginPage() {
       <h4 className="title">Log In!</h4>
       <form onSubmit={handleSubmit(onSubmit)}>
         <div className="field">
-          <InputIcon iconType="email"/>
+          <InputIcon iconType="email" />
           <input
             id="email"
             {...register("email")}
@@ -32,7 +32,7 @@ export default function LoginPage() {
           />
         </div>
         <div className="field">
-          <InputIcon iconType="lock"/>
+          <InputIcon iconType="lock" />
           <input
             id="password"
             {...register("password")}
@@ -42,8 +42,12 @@ export default function LoginPage() {
             required
           />
         </div>
-        <button className="btn" type="submit">Login</button>
-        <a href="#" className="btn-link">Forgot your password?</a>
+        <button className="btn" type="submit">
+          Login
+        </button>
+        <a href="#" className="btn-link">
+          Forgot your password?
+        </a>
       </form>
     </div>
   )

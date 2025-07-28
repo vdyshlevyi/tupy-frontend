@@ -1,4 +1,4 @@
-const API_BASE = "http://localhost:9000/api/v1";
+const API_BASE = "http://localhost:9000/api/v1"
 
 export const URLS = {
   auth: {
@@ -8,4 +8,4 @@ export const URLS = {
   users: {
     profile: `${API_BASE}/users/profile`,
   },
-};
+}
