@@ -1,10 +1,13 @@
 import { useAuth } from "../hooks/useAuth.ts"
+import { useNavigate } from "react-router-dom"
 
 export default function HomePage() {
   const { user, logout } = useAuth()
+  const navigate = useNavigate()
+
   const handleLogout = () => {
     logout()
-    window.location.href = "/login" // optional: redirect to login
+    navigate("/login", { replace: true })
   }
 
   return (

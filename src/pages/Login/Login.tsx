@@ -1,47 +1,70 @@
-import InputIcon from "../../components/InputIcon/InputIcon.tsx"
 import "./Login.css"
-import { useForm } from "react-hook-form"
+import { type SubmitHandler, useForm } from "react-hook-form"
 import { useAuth } from "../../hooks/useAuth.ts"
+import { useNavigate } from "react-router-dom"
+import InputWithIcon from "../../components/InputWithIcon/InputWithIcon.tsx"
+
+interface IFormInput {
+  email: string
+  password: string
+}
 
 export default function LoginPage() {
-  const { register, handleSubmit } = useForm()
   const auth = useAuth()
+  const navigate = useNavigate()
+  const {
+    register,
+    formState: { errors, touchedFields },
+    handleSubmit,
+  } = useForm<IFormInput>({ mode: "onTouched" })
 
+  // If user is already logged in, redirect to home page
   if (auth.user) {
-    window.location.href = "/" // If user is already logged in, redirect to home page
+    navigate("/", { replace: true })
+    return null
   }
 
-  const onSubmit = (data) => {
+  // Get ready to work with login form
+  const onSubmit: SubmitHandler<IFormInput> = (data) => {
     console.log(data)
     auth.login(data.email, data.password)
   }
+
+  console.log("errors", errors)
+  console.log("touchedFields", touchedFields)
 
   return (
     <div className="login-page">
       <h4 className="title">Log In!</h4>
       <form onSubmit={handleSubmit(onSubmit)}>
-        <div className="field">
-          <InputIcon iconType="email" />
-          <input
-            id="email"
-            {...register("email")}
-            placeholder="Email"
-            className="input-field"
-            type="email"
-            required
-          />
-        </div>
-        <div className="field">
-          <InputIcon iconType="lock" />
-          <input
-            id="password"
-            {...register("password")}
-            placeholder="Password"
-            className="input-field"
-            type="password"
-            required
-          />
-        </div>
+        <InputWithIcon
+          iconType="email"
+          type="email"
+          id="email"
+          placeholder="Email"
+          register={register("email", { required: "This field is required." })}
+          error={errors.email}
+          touched={touchedFields.email}
+        />
+        <InputWithIcon
+          iconType="password"
+          type="password"
+          id="password"
+          placeholder="Password"
+          register={register("password", {
+            required: "This field is required.",
+            minLength: {
+              value: 6,
+              message: "Password must be at least 6 characters long.",
+            },
+            maxLength: {
+              value: 20,
+              message: "Password must not exceed 20 characters.",
+            },
+          })}
+          error={errors.password}
+          touched={touchedFields.password}
+        />
         <button className="btn" type="submit">
           Login
         </button>

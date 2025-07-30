@@ -1,12 +1,11 @@
 import { AuthContext } from "./AuthContext.tsx"
-import { useState, useEffect } from "react"
+import { useState, useEffect, type ReactNode } from "react"
 import type { IUser } from "../types/auth"
-import * as React from "react"
 import { apiClient } from "../api/apiClient.ts"
 import { URLS } from "../api/urls.ts"
 import type { ILoginResponse } from "../types/responses.ts"
 
-export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<IUser | null>(null)
 
   useEffect(() => {
