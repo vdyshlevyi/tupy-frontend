@@ -11,13 +11,14 @@ import type { IUser } from "../types/auth.ts"
 import NotFoundPage from "../pages/NotFound.tsx"
 import { AuthGuard } from "../auth/AuthGuard.tsx"
 import { GuestGuard } from "../auth/GuestGuard.tsx"
+import { ACCESS_TOKEN_KEY } from "../auth/constants.ts"
 
 export default function AppRoutes() {
   const { setUser, logout } = useAuth()
 
   const fetchProfile = async () => {
     try {
-      const accessToken = localStorage.getItem("access_token")
+      const accessToken = localStorage.getItem(ACCESS_TOKEN_KEY)
       if (!accessToken) {
         console.warn("No access token found, logging out.")
         logout()
@@ -36,7 +37,7 @@ export default function AppRoutes() {
       // Update user in state and localStorage
       setUser(newUser)
       localStorage.setItem("user", JSON.stringify(newUser))
-      localStorage.setItem("access_token", responseJson.access_token)
+      localStorage.setItem(ACCESS_TOKEN_KEY, responseJson.access_token)
     } catch (err) {
       console.warn("Failed to fetch profile:", err)
       logout()

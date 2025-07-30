@@ -4,6 +4,7 @@ import type { IUser } from "../types/auth"
 import { apiClient } from "../api/apiClient.ts"
 import { URLS } from "../api/urls.ts"
 import type { ILoginResponse } from "../types/responses.ts"
+import { ACCESS_TOKEN_KEY } from "../auth/constants.ts"
 
 export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<IUser | null>(null)
@@ -29,7 +30,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
       // Update user in state and localStorage
       setUser(newUser)
       localStorage.setItem("user", JSON.stringify(newUser))
-      localStorage.setItem("access_token", responseJson.access_token)
+      localStorage.setItem(ACCESS_TOKEN_KEY, responseJson.access_token)
     } catch (err) {
       // TODO(Valerii Dyshlevyi): Show some error message to user
       console.error("Login failed:", err)
@@ -40,7 +41,7 @@ export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const logout = () => {
     setUser(null)
     localStorage.removeItem("user")
-    localStorage.removeItem("access_token")
+    localStorage.removeItem(ACCESS_TOKEN_KEY)
   }
 
   return (
