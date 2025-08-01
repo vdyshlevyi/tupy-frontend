@@ -1,0 +1,29 @@
+.homePage {
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  font-family: sans-serif;
+}
+
+.homeSection {
+  margin-top: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.homeSection h2 {
+  font-size: 1.75rem;
+  color: #1d3557;
+  margin-bottom: 0.5rem;
+}
+
+.homeSection p,
+.homeSection ul {
+  font-size: 1rem;
+  color: #444;
+  line-height: 1.6;
+}
+
+.homeSection a {
+  color: #457b9d;
+  text-decoration: none;
+}

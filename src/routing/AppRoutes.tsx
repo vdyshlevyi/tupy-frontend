@@ -1,5 +1,5 @@
 import { Routes, Route } from "react-router-dom"
-import HomePage from "../pages/Home.tsx"
+import HomePage from "../pages/Home/Home.tsx"
 import LoginPage from "../pages/Login/Login.tsx"
 import SignUpPage from "../pages/SignUp/SignUp.tsx"
 import { useAuth } from "../hooks/useAuth.ts"
@@ -8,8 +8,7 @@ import { apiClient } from "../api/apiClient.ts"
 import type { ILoginResponse } from "../types/responses.ts"
 import { URLS } from "../api/urls.ts"
 import type { IUser } from "../types/auth.ts"
-import NotFoundPage from "../pages/NotFound.tsx"
-import { AuthGuard } from "../auth/AuthGuard.tsx"
+import NotFoundPage from "../pages/NotFound/NotFound.tsx"
 import { GuestGuard } from "../auth/GuestGuard.tsx"
 import { ACCESS_TOKEN_KEY } from "../auth/constants.ts"
 
@@ -49,14 +48,7 @@ export default function AppRoutes() {
 
   return (
     <Routes>
-      <Route
-        path="/"
-        element={
-          <AuthGuard>
-            <HomePage />
-          </AuthGuard>
-        }
-      />
+      <Route path="/" element={<HomePage />} />
       <Route
         path="/login"
         element={
