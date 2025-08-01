@@ -1,3 +1,5 @@
+import { ACCESS_TOKEN_KEY } from "../auth/constants"
+
 type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE"
 
 const request = async <TResponse, TBody = undefined>(
@@ -7,7 +9,7 @@ const request = async <TResponse, TBody = undefined>(
 ): Promise<TResponse> => {
   const headers: HeadersInit = { "Content-Type": "application/json" }
 
-  const accessToken = localStorage.getItem("access_token")
+  const accessToken = localStorage.getItem(ACCESS_TOKEN_KEY)
   if (accessToken) {
     headers["Authorization"] = `Bearer ${accessToken}`
   }

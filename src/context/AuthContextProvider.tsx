@@ -1,12 +1,12 @@
 import { AuthContext } from "./AuthContext.tsx"
-import { useState, useEffect } from "react"
+import { useState, useEffect, type ReactNode } from "react"
 import type { IUser } from "../types/auth"
-import * as React from "react"
 import { apiClient } from "../api/apiClient.ts"
 import { URLS } from "../api/urls.ts"
 import type { ILoginResponse } from "../types/responses.ts"
+import { ACCESS_TOKEN_KEY } from "../auth/constants.ts"
 
-export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
+export const AuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<IUser | null>(null)
 
   useEffect(() => {
@@ -30,7 +30,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
       // Update user in state and localStorage
       setUser(newUser)
       localStorage.setItem("user", JSON.stringify(newUser))
-      localStorage.setItem("access_token", responseJson.access_token)
+      localStorage.setItem(ACCESS_TOKEN_KEY, responseJson.access_token)
     } catch (err) {
       // TODO(Valerii Dyshlevyi): Show some error message to user
       console.error("Login failed:", err)
@@ -41,7 +41,7 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
   const logout = () => {
     setUser(null)
     localStorage.removeItem("user")
-    localStorage.removeItem("access_token")
+    localStorage.removeItem(ACCESS_TOKEN_KEY)
   }
 
   return (

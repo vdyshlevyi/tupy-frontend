@@ -1,21 +1,24 @@
-import { Routes, Route, Navigate } from "react-router-dom"
-import HomePage from "./Home.tsx"
-import LoginPage from "./Login/Login.tsx"
-import SignUpPage from "./SignUp.tsx"
+import { Routes, Route } from "react-router-dom"
+import HomePage from "../pages/Home.tsx"
+import LoginPage from "../pages/Login/Login.tsx"
+import SignUpPage from "../pages/SignUp/SignUp.tsx"
 import { useAuth } from "../hooks/useAuth.ts"
 import { useFetchProfileOnRouteChange } from "../hooks/useFetchProfileOnRouteChange.ts"
 import { apiClient } from "../api/apiClient.ts"
 import type { ILoginResponse } from "../types/responses.ts"
 import { URLS } from "../api/urls.ts"
 import type { IUser } from "../types/auth.ts"
-import NotFoundPage from "./NotFound.tsx"
+import NotFoundPage from "../pages/NotFound.tsx"
+import { AuthGuard } from "../auth/AuthGuard.tsx"
+import { GuestGuard } from "../auth/GuestGuard.tsx"
+import { ACCESS_TOKEN_KEY } from "../auth/constants.ts"
 
 export default function AppRoutes() {
-  const { user, setUser, logout } = useAuth()
+  const { setUser, logout } = useAuth()
 
   const fetchProfile = async () => {
     try {
-      const accessToken = localStorage.getItem("access_token")
+      const accessToken = localStorage.getItem(ACCESS_TOKEN_KEY)
       if (!accessToken) {
         console.warn("No access token found, logging out.")
         logout()
@@ -34,7 +37,7 @@ export default function AppRoutes() {
       // Update user in state and localStorage
       setUser(newUser)
       localStorage.setItem("user", JSON.stringify(newUser))
-      localStorage.setItem("access_token", responseJson.access_token)
+      localStorage.setItem(ACCESS_TOKEN_KEY, responseJson.access_token)
     } catch (err) {
       console.warn("Failed to fetch profile:", err)
       logout()
@@ -48,15 +51,27 @@ export default function AppRoutes() {
     <Routes>
       <Route
         path="/"
-        element={user ? <HomePage /> : <Navigate to="/login" replace />}
+        element={
+          <AuthGuard>
+            <HomePage />
+          </AuthGuard>
+        }
       />
       <Route
         path="/login"
-        element={!user ? <LoginPage /> : <Navigate to="/" replace />}
+        element={
+          <GuestGuard>
+            <LoginPage />
+          </GuestGuard>
+        }
       />
       <Route
-        path="/register"
-        element={!user ? <SignUpPage /> : <Navigate to="/" replace />}
+        path="/sign-up"
+        element={
+          <GuestGuard>
+            <SignUpPage />
+          </GuestGuard>
+        }
       />
       <Route path="*" element={<NotFoundPage />} />
     </Routes>

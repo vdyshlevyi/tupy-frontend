@@ -1,5 +1,5 @@
 import { BrowserRouter } from "react-router-dom"
-import AppRoutes from "./pages/AppRoutes"
+import AppRoutes from "./routing/AppRoutes"
 
 export default function App() {
   return (
